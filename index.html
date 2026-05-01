@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About Me | 송파구 개발자</title>
+  <meta name="description" content="송파구에서 일하는 개발자의 자기소개 페이지" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0b1020;
+      --bg-soft: #11172e;
+      --card: #161d3a;
+      --text: #e6e9f5;
+      --muted: #9aa3c7;
+      --accent: #7c5cff;
+      --accent-2: #22d3ee;
+      --border: rgba(255,255,255,0.08);
+      --shadow: 0 10px 40px rgba(0,0,0,0.35);
+    }
+    [data-theme="light"] {
+      --bg: #f6f7fb;
+      --bg-soft: #ffffff;
+      --card: #ffffff;
+      --text: #16213e;
+      --muted: #5a6385;
+      --accent: #6246ea;
+      --accent-2: #0ea5e9;
+      --border: rgba(20,30,60,0.08);
+      --shadow: 0 10px 30px rgba(20,30,60,0.08);
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', 'Noto Sans KR', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      transition: background .3s ease, color .3s ease;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { max-width: 980px; margin: 0 auto; padding: 0 24px; }
+
+    /* Background gradient blob */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: -10% -10% auto auto;
+      width: 60vw; height: 60vw;
+      background: radial-gradient(circle at 30% 30%, var(--accent), transparent 60%),
+                  radial-gradient(circle at 70% 70%, var(--accent-2), transparent 60%);
+      filter: blur(80px);
+      opacity: 0.25;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    /* Nav */
+    nav {
+      position: sticky; top: 0; z-index: 10;
+      backdrop-filter: blur(12px);
+      background: color-mix(in oklab, var(--bg) 70%, transparent);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 16px 0;
+    }
+    .logo { font-weight: 800; letter-spacing: -0.02em; }
+    .logo span { color: var(--accent); }
+    .nav-links { display: flex; gap: 22px; align-items: center; }
+    .nav-links a { color: var(--muted); font-weight: 500; font-size: 14px; transition: color .2s; }
+    .nav-links a:hover { color: var(--text); }
+    .theme-toggle {
+      background: var(--card); border: 1px solid var(--border);
+      color: var(--text); width: 36px; height: 36px; border-radius: 10px;
+      cursor: pointer; display: grid; place-items: center;
+      transition: transform .2s, background .2s;
+    }
+    .theme-toggle:hover { transform: rotate(20deg); }
+
+    /* Hero */
+    .hero {
+      position: relative; z-index: 1;
+      padding: 80px 0 60px;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 48px;
+      align-items: center;
+    }
+    .badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--card); border: 1px solid var(--border);
+      padding: 6px 14px; border-radius: 999px;
+      font-size: 13px; color: var(--muted);
+      margin-bottom: 20px;
+    }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: #22c55e; box-shadow: 0 0 12px #22c55e; }
+    h1 {
+      font-size: clamp(36px, 5vw, 56px);
+      line-height: 1.1; letter-spacing: -0.03em;
+      margin: 0 0 18px; font-weight: 800;
+    }
+    h1 .grad {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      -webkit-background-clip: text; background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .lead { font-size: 18px; color: var(--muted); margin: 0 0 28px; max-width: 560px; }
+    .cta { display: flex; gap: 12px; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 12px 22px; border-radius: 12px; font-weight: 600; font-size: 15px;
+      transition: transform .15s, box-shadow .2s, background .2s;
+      cursor: pointer; border: 1px solid transparent;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: white;
+      box-shadow: 0 10px 30px color-mix(in oklab, var(--accent) 40%, transparent);
+    }
+    .btn-primary:hover { transform: translateY(-2px); }
+    .btn-ghost { background: var(--card); border-color: var(--border); color: var(--text); }
+    .btn-ghost:hover { border-color: var(--accent); }
+
+    .avatar {
+      width: 220px; height: 220px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      display: grid; place-items: center;
+      font-size: 88px; font-weight: 800; color: white;
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+    }
+    .avatar img {
+      width: 100%; height: 100%;
+      object-fit: cover; object-position: center top;
+      display: block;
+    }
+    .avatar::after {
+      content: ""; position: absolute; inset: -6px; border-radius: 50%;
+      border: 2px dashed color-mix(in oklab, var(--accent) 50%, transparent);
+      animation: spin 18s linear infinite;
+      pointer-events: none;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* Sections */
+    section { padding: 60px 0; position: relative; z-index: 1; }
+    .section-title {
+      font-size: 14px; text-transform: uppercase; letter-spacing: .15em;
+      color: var(--accent); margin: 0 0 8px; font-weight: 700;
+    }
+    .section-heading { font-size: 32px; margin: 0 0 32px; letter-spacing: -0.02em; }
+
+    /* About */
+    .about-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 32px; }
+    .card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 18px; padding: 28px;
+      box-shadow: var(--shadow);
+    }
+    .info-list { list-style: none; padding: 0; margin: 0; }
+    .info-list li {
+      display: flex; justify-content: space-between;
+      padding: 12px 0; border-bottom: 1px dashed var(--border);
+      font-size: 15px;
+    }
+    .info-list li:last-child { border-bottom: none; }
+    .info-list .key { color: var(--muted); }
+    .info-list .val { font-weight: 500; }
+
+    /* Skills */
+    .skills { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px; }
+    .skill {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 14px; padding: 20px;
+      transition: transform .2s, border-color .2s;
+    }
+    .skill:hover { transform: translateY(-4px); border-color: var(--accent); }
+    .skill-icon {
+      width: 40px; height: 40px; border-radius: 10px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      display: grid; place-items: center; color: white; font-weight: 700;
+      margin-bottom: 12px;
+    }
+    .skill h3 { margin: 0 0 6px; font-size: 16px; }
+    .skill p { margin: 0; font-size: 13px; color: var(--muted); }
+
+    /* Projects */
+    .projects { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; }
+    .project {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 16px; padding: 24px;
+      display: flex; flex-direction: column; gap: 12px;
+      transition: transform .2s, border-color .2s;
+    }
+    .project:hover { transform: translateY(-4px); border-color: var(--accent); }
+    .project h3 { margin: 0; font-size: 18px; }
+    .project p { margin: 0; color: var(--muted); font-size: 14px; flex: 1; }
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+    .tag {
+      font-size: 12px; padding: 4px 10px; border-radius: 999px;
+      background: color-mix(in oklab, var(--accent) 15%, transparent);
+      color: var(--accent); font-weight: 500;
+    }
+
+    /* Contact */
+    .contact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; }
+    .contact-item {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 14px; padding: 18px;
+      display: flex; align-items: center; gap: 14px;
+      transition: border-color .2s, transform .2s;
+    }
+    .contact-item:hover { border-color: var(--accent); transform: translateY(-2px); }
+    .contact-icon {
+      width: 42px; height: 42px; border-radius: 10px;
+      background: color-mix(in oklab, var(--accent) 15%, transparent);
+      display: grid; place-items: center; color: var(--accent); flex-shrink: 0;
+    }
+    .contact-item .label { font-size: 12px; color: var(--muted); }
+    .contact-item .value { font-weight: 600; font-size: 14px; word-break: break-all; }
+
+    /* Footer */
+    footer {
+      padding: 40px 0; text-align: center;
+      color: var(--muted); font-size: 14px;
+      border-top: 1px solid var(--border);
+    }
+
+    /* Reveal animation */
+    .reveal { opacity: 0; transform: translateY(20px); transition: opacity .6s, transform .6s; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* Mobile */
+    @media (max-width: 768px) {
+      .hero { grid-template-columns: 1fr; text-align: center; padding: 60px 0 40px; }
+      .avatar { width: 160px; height: 160px; font-size: 64px; margin: 0 auto; }
+      .lead { margin-left: auto; margin-right: auto; }
+      .cta { justify-content: center; }
+      .nav-links a:not(.theme-toggle) { display: none; }
+      .about-grid { grid-template-columns: 1fr; }
+      .section-heading { font-size: 26px; }
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="container nav-inner">
+      <div class="logo">Dev<span>.</span>송파</div>
+      <div class="nav-links">
+        <a href="#about">소개</a>
+        <a href="#skills">기술</a>
+        <a href="#projects">프로젝트</a>
+        <a href="#contact">연락</a>
+        <button class="theme-toggle" id="themeToggle" aria-label="테마 전환">
+          <svg id="themeIcon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero container">
+    <div>
+      <div class="badge"><span class="dot"></span> 송파구에서 일하는 중</div>
+      <h1>안녕하세요,<br/><span class="grad">개발자</span>입니다.</h1>
+      <p class="lead">
+        문제를 코드로 풀어내는 일을 좋아합니다. 사용자가 만족하는 제품을 만들기 위해
+        꾸준히 배우고, 작은 디테일까지 신경 쓰며 일합니다.
+      </p>
+      <div class="cta">
+        <a href="#contact" class="btn btn-primary">
+          연락하기
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+        </a>
+        <a href="#projects" class="btn btn-ghost">프로젝트 보기</a>
+      </div>
+    </div>
+    <div class="avatar">
+      <img src="profile.jpg" alt="프로필 사진" />
+    </div>
+  </header>
+
+  <section id="about" class="container">
+    <p class="section-title">About</p>
+    <h2 class="section-heading">저에 대해</h2>
+    <div class="about-grid reveal">
+      <div class="card">
+        <p style="margin-top:0">
+          서울 송파구를 거점으로 활동하는 개발자입니다.
+          웹과 백엔드를 두루 다루며, 단순히 동작하는 코드보다
+          <strong>읽기 쉽고 유지보수하기 좋은 코드</strong>를 지향합니다.
+        </p>
+        <p>
+          새로운 기술을 배우는 것을 즐기고, 팀 안에서 지식을 공유하는 일을
+          중요하게 생각합니다. 작은 개선이 큰 차이를 만든다고 믿습니다.
+        </p>
+        <p style="margin-bottom:0">
+          최근에는 AI 기반 도구와 자동화에 관심을 가지고
+          개발 생산성을 높이는 방법을 탐구하고 있습니다.
+        </p>
+      </div>
+      <div class="card">
+        <ul class="info-list">
+          <li><span class="key">위치</span><span class="val">서울 송파구</span></li>
+          <li><span class="key">직무</span><span class="val">소프트웨어 개발자</span></li>
+          <li><span class="key">관심분야</span><span class="val">웹 / AI / 자동화</span></li>
+          <li><span class="key">근무 형태</span><span class="val">사무실 + 원격</span></li>
+          <li><span class="key">취미</span><span class="val">독서 · 산책</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills" class="container">
+    <p class="section-title">Skills</p>
+    <h2 class="section-heading">사용하는 기술</h2>
+    <div class="skills reveal">
+      <div class="skill">
+        <div class="skill-icon">FE</div>
+        <h3>Frontend</h3>
+        <p>HTML, CSS, JavaScript, React</p>
+      </div>
+      <div class="skill">
+        <div class="skill-icon">BE</div>
+        <h3>Backend</h3>
+        <p>Node.js, Python, REST API</p>
+      </div>
+      <div class="skill">
+        <div class="skill-icon">DB</div>
+        <h3>Database</h3>
+        <p>MySQL, PostgreSQL, Redis</p>
+      </div>
+      <div class="skill">
+        <div class="skill-icon">DO</div>
+        <h3>DevOps</h3>
+        <p>Git, Docker, CI/CD</p>
+      </div>
+      <div class="skill">
+        <div class="skill-icon">AI</div>
+        <h3>AI / Tools</h3>
+        <p>Claude, ChatGPT, Prompt Eng.</p>
+      </div>
+      <div class="skill">
+        <div class="skill-icon">CO</div>
+        <h3>Collaboration</h3>
+        <p>Jira, Confluence, Notion</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects" class="container">
+    <p class="section-title">Projects</p>
+    <h2 class="section-heading">대표 프로젝트</h2>
+    <div class="projects reveal">
+      <article class="project">
+        <h3>사내 업무 자동화 도구</h3>
+        <p>반복적인 보고 업무를 자동화해 월 수십 시간을 절약한 내부 도구를 설계·개발했습니다.</p>
+        <div class="tags">
+          <span class="tag">Python</span><span class="tag">자동화</span><span class="tag">Excel</span>
+        </div>
+      </article>
+      <article class="project">
+        <h3>고객 대시보드 웹앱</h3>
+        <p>실시간 데이터를 시각화하는 대시보드를 React 기반으로 구축, 응답 속도를 30% 개선했습니다.</p>
+        <div class="tags">
+          <span class="tag">React</span><span class="tag">Chart.js</span><span class="tag">REST API</span>
+        </div>
+      </article>
+      <article class="project">
+        <h3>AI 챗봇 프로토타입</h3>
+        <p>업무 매뉴얼을 학습한 AI 챗봇을 도입해 신규 입사자의 온보딩 기간을 단축했습니다.</p>
+        <div class="tags">
+          <span class="tag">LLM</span><span class="tag">RAG</span><span class="tag">Node.js</span>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section id="contact" class="container">
+    <p class="section-title">Contact</p>
+    <h2 class="section-heading">연락 주세요</h2>
+    <div class="contact-grid reveal">
+      <a href="mailto:it_ai_claude_3@fursys.com" class="contact-item">
+        <div class="contact-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+        </div>
+        <div>
+          <div class="label">Email</div>
+          <div class="value">it_ai_claude_3@fursys.com</div>
+        </div>
+      </a>
+      <div class="contact-item">
+        <div class="contact-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        </div>
+        <div>
+          <div class="label">Location</div>
+          <div class="value">서울 송파구</div>
+        </div>
+      </div>
+      <a href="#" class="contact-item">
+        <div class="contact-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+        </div>
+        <div>
+          <div class="label">GitHub</div>
+          <div class="value">github.com/yourname</div>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      © <span id="year"></span> 송파 개발자. Built with ❤️ in Seoul.
+    </div>
+  </footer>
+
+  <script>
+    // Year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Theme toggle
+    const root = document.documentElement;
+    const toggle = document.getElementById('themeToggle');
+    const icon = document.getElementById('themeIcon');
+    const moonPath = '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>';
+    const sunPath = '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>';
+    const saved = localStorage.getItem('theme');
+    if (saved === 'light') { root.setAttribute('data-theme', 'light'); icon.innerHTML = sunPath; }
+
+    toggle.addEventListener('click', () => {
+      const isLight = root.getAttribute('data-theme') === 'light';
+      if (isLight) { root.removeAttribute('data-theme'); icon.innerHTML = moonPath; localStorage.setItem('theme','dark'); }
+      else { root.setAttribute('data-theme','light'); icon.innerHTML = sunPath; localStorage.setItem('theme','light'); }
+    });
+
+    // Smooth scroll
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+      a.addEventListener('click', e => {
+        const id = a.getAttribute('href');
+        if (id.length > 1) {
+          const t = document.querySelector(id);
+          if (t) { e.preventDefault(); t.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+        }
+      });
+    });
+
+    // Reveal on scroll
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(en => { if (en.isIntersecting) { en.target.classList.add('visible'); io.unobserve(en.target); } });
+    }, { threshold: 0.15 });
+    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+  </script>
+</body>
+</html>
